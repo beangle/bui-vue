@@ -1,0 +1,173 @@
+/* === Signature Pad ===
+ * 手写 / 默认签名 / 上传图片三合一的签名面板（与 SignaturePad.vue 配套）。
+ * 组件不带 SFC 样式，消费端需引本文件；颜色和尺寸走 --bui-signature-pad-* 变量。
+ */
+.bui-signature-pad {
+  --bui-signature-pad-text: #344054;
+  --bui-signature-pad-muted: #8490a3;
+  --bui-signature-pad-border: #d8e0e8;
+  --bui-signature-pad-soft-border: #e5ebf1;
+  --bui-signature-pad-panel-bg: #f7f9fb;
+  --bui-signature-pad-accent: var(--primary-color, var(--td-brand-color, #1764c2));
+  --bui-signature-pad-accent-soft: #edf5ff;
+  --bui-signature-pad-danger: #d14343;
+  --bui-signature-pad-radius: 6px;
+  display: grid;
+  gap: 8px;
+}
+
+.bui-signature-pad__toolbar-actions {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+.bui-signature-pad__button,
+.bui-signature-pad__clear {
+  min-height: 28px;
+  padding: 3px 9px;
+  color: var(--bui-signature-pad-accent);
+  background: #fff;
+  border: 1px solid #cbd7e3;
+  border-radius: 5px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.bui-signature-pad__button:hover,
+.bui-signature-pad__clear:hover {
+  border-color: #7da6cb;
+}
+
+.bui-signature-pad__button:disabled,
+.bui-signature-pad__clear:disabled {
+  color: #aeb8c5;
+  background: var(--bui-signature-pad-panel-bg);
+  border-color: #e2e8ef;
+  cursor: not-allowed;
+}
+
+.bui-signature-pad__button.is-active {
+  color: var(--bui-signature-pad-accent);
+  background: var(--bui-signature-pad-accent-soft);
+  border-color: #8ab7e6;
+}
+
+.bui-signature-pad__default-action {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+}
+
+.bui-signature-pad__default-action img {
+  display: block;
+  width: 80px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.bui-signature-pad__file-input {
+  display: none;
+}
+
+.bui-signature-pad__canvas-frame {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--bui-signature-pad-border);
+  border-radius: var(--bui-signature-pad-radius);
+}
+
+.bui-signature-pad__canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.bui-signature-pad__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #a1aebf;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.bui-signature-pad__error {
+  margin: 0;
+  color: var(--bui-signature-pad-danger);
+  font-size: 12px;
+}
+
+.bui-signature-pad__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-height: 30px;
+  color: var(--bui-signature-pad-muted);
+  font-size: 12px;
+}
+
+.bui-signature-pad__save-default {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 8px;
+  color: #4b5563;
+  white-space: nowrap;
+  background: var(--bui-signature-pad-panel-bg);
+  border: 1px solid var(--bui-signature-pad-soft-border);
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.bui-signature-pad__save-default input {
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  accent-color: var(--bui-signature-pad-accent);
+}
+
+@media (max-width: 560px) {
+  .bui-signature-pad {
+    gap: 9px;
+  }
+
+  .bui-signature-pad__button,
+  .bui-signature-pad__clear {
+    min-height: 30px;
+  }
+
+  .bui-signature-pad__save-default {
+    font-size: 13px;
+  }
+
+  .bui-signature-pad__save-default input {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .bui-signature-pad__toolbar {
+    flex-wrap: wrap;
+  }
+
+  .bui-signature-pad__toolbar-actions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+}

@@ -3,7 +3,7 @@
 Shared Vue 3 UI components and style entries for Beangle front-ends, built on top of
 [TDesign Vue Next](https://tdesign.tencent.com/vue-next).
 
-- **Components**: `DataGrid`, `SideNav`, `UnderlineTabs`
+- **Components**: `DataGrid`, `SideNav`, `SignaturePad`, `UnderlineTabs`
 - **Styles**: the package ships only *style entries* — components carry no SFC styles, so apps import them explicitly
 - **Theme / palette / locale**: three small utility modules that persist to `localStorage` and broadcast changes via `CustomEvent`
 
@@ -55,6 +55,7 @@ const data = [{ id: 1, name: 'web33', ip: '10.0.0.1' }]
 | --- | --- |
 | `DataGrid` | Data table for list pages: columns, pagination, selection, row actions, configurable columns, toolbars, tree data; extra attributes are passed through to TDesign `t-table` |
 | `SideNav` | Side menu: collapsible groups, active leaf highlight, accordion mode, collapsed (icon-only) mode |
+| `SignaturePad` | Signature panel with handwriting, a default signature loaded from the host, local image upload, `v-model` and an optional "save as default" checkbox |
 | `UnderlineTabs` | Underlined tabs with `v-model`, supports disabled items |
 
 Common `DataGrid` props: `rowKey`, `data`, `columns`, `pagination`, `selectable`, `actions`, `tree`,
@@ -70,8 +71,39 @@ Common `DataGrid` props: `rowKey`, `data`, `columns`, `pagination`, `selectable`
 | `styles/query-form.css` | List-page query panel `.query-panel` |
 | `styles/workbench.css` | List-page workbench frame, pairs with the query panel |
 | `styles/drawer-form.css` | Compact form inside drawers `.drawer-form` |
+| `styles/signature-pad.css` | Styles for `SignaturePad` |
 | `styles/underline-tabs.css` | Styles for `UnderlineTabs` |
 | `styles/side-nav.css` | Styles for `SideNav` |
+
+## SignaturePad
+
+`SignaturePad` is platform neutral: it only depends on Vue, not on TDesign or Vant. The host
+provides the default signature URL/data URL and decides where a checked `saveAsDefault` is
+persisted. The component only emits the intent:
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { SignaturePad } from '@beangle/bui-vue'
+import '@beangle/bui-vue/styles/signature-pad.css'
+
+const signature = ref('')
+const saveAsDefault = ref(false)
+const defaultSignature = ref('')
+</script>
+
+<template>
+  <SignaturePad
+    v-model="signature"
+    v-model:save-as-default="saveAsDefault"
+    :default-signature="defaultSignature"
+  />
+</template>
+```
+
+The compact action bar sits below the canvas. "Save as default" stays on the left and appears after
+handwriting or uploading an image; the existing-signature thumbnail, upload and clear actions stay
+on the right. Switching to the default signature or clearing the canvas resets the checkbox.
 
 ## Theme, Palette and Locale
 

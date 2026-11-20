@@ -3,6 +3,9 @@
   "version": "0.0.6-dev",
   "license": "GPL-3.0-or-later",
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "publishConfig": {
     "access": "public"
   },
@@ -18,7 +21,8 @@
     "./styles/workbench.css": "./src/styles/workbench.css",
     "./styles/underline-tabs.css": "./src/styles/underline-tabs.css",
     "./styles/drawer-form.css": "./src/styles/drawer-form.css",
-    "./styles/side-nav.css": "./src/styles/side-nav.css"
+    "./styles/side-nav.css": "./src/styles/side-nav.css",
+    "./styles/signature-pad.css": "./src/styles/signature-pad.css"
   },
   "files": [
     "dist",
