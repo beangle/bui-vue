@@ -31,7 +31,7 @@ export {
 export type { NavThemePalette } from './palette'
 export {
   THEME_STORAGE_KEY,
-  applyDocumentTheme,
+  applyThemeMode,
   getStoredTheme,
   normalizeTheme,
   onThemeChange,

@@ -1,0 +1,188 @@
+/* === Form Grid（1–4 列管理表单） ===
+ * 页面级新建/编辑表单的统一栅格。业务页只负责字段、校验和分组；
+ * 列数、字段跨度、紧凑密度和响应式收敛由这里负责。
+ *
+ * 用法：
+ *   <t-form class="bui-form-panel" :class="{ 'bui-form-panel--compact': compact }">
+ *     <div class="bui-form-grid" :class="[`bui-form-grid--${columns}`, { 'bui-form-grid--compact': compact }]"
+ *          :style="{ '--bui-form-columns': columns }">
+ *       <div class="bui-form-section">分组标题</div>
+ *       <t-form-item class="bui-form-field-span-2">...</t-form-item>
+ *       <t-form-item class="bui-form-field-wide">...</t-form-item>
+ *     </div>
+ *   </t-form>
+ *
+ * 1–4 列由 --bui-form-columns 决定；4 列表单通常把 --bui-form-max-width 设为 1440px。
+ * 容器查询按表单面板宽度收敛，最后的视口兜底用于左侧导航折叠造成的宽度反跳。
+ */
+
+.bui-form-panel {
+  max-width: var(--bui-form-max-width, 1180px);
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid var(--td-component-border, #e7e7e7);
+  border-radius: 8px;
+  background: var(--td-bg-color-container, #fff);
+  container-type: inline-size;
+}
+
+.bui-form-panel--compact {
+  padding: 14px 16px;
+}
+
+.bui-form-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: repeat(var(--bui-form-columns, 2), minmax(0, 1fr));
+  gap: 10px 20px;
+}
+
+.bui-form-grid--compact {
+  gap: 4px 18px;
+}
+
+.bui-form-panel .bui-form-grid > .t-form__item {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.bui-form-grid .t-input,
+.bui-form-grid .t-input-number,
+.bui-form-grid .t-select,
+.bui-form-grid .t-textarea,
+.bui-form-grid .t-date-picker,
+.bui-form-grid .t-auto-complete {
+  width: 100%;
+}
+
+.bui-form-section {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 6px;
+  color: var(--td-text-color-secondary, #667085);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.bui-form-section::after {
+  flex: 1;
+  height: 1px;
+  background: var(--td-component-border, #e7e7e7);
+  content: '';
+}
+
+.bui-form-section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.bui-form-field-wide {
+  grid-column: 1 / -1;
+}
+
+.bui-form-field-span-1 {
+  grid-column: span 1;
+}
+
+.bui-form-field-span-2 {
+  grid-column: span 2;
+}
+
+.bui-form-field-span-3 {
+  grid-column: span 3;
+}
+
+.bui-form-field-span-4 {
+  grid-column: span 4;
+}
+
+.bui-form-grid--compact .t-form__label {
+  min-height: 32px;
+  padding-right: 10px;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+.bui-form-grid--compact .t-form__controls,
+.bui-form-grid--compact .t-form__controls-content {
+  min-width: 0;
+}
+
+.bui-form-grid--compact .bui-form-section {
+  margin-top: 8px;
+  padding-top: 4px;
+  font-size: 12px;
+}
+
+.bui-form-grid--compact .bui-form-section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.bui-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--td-component-border, #e7e7e7);
+}
+
+.bui-form-panel--compact .bui-form-actions {
+  margin-top: 12px;
+  padding-top: 10px;
+}
+
+@container (max-width: 1200px) {
+  .bui-form-grid--4 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .bui-form-grid--4 .bui-form-field-span-4 {
+    grid-column: span 3;
+  }
+}
+
+@container (max-width: 1024px) {
+  .bui-form-grid--4,
+  .bui-form-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bui-form-grid--4 .bui-form-field-span-4,
+  .bui-form-grid--4 .bui-form-field-span-3,
+  .bui-form-grid--3 .bui-form-field-span-3 {
+    grid-column: span 2;
+  }
+}
+
+@container (max-width: 660px) {
+  .bui-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bui-form-grid .bui-form-field-wide,
+  .bui-form-grid .bui-form-field-span-1,
+  .bui-form-grid .bui-form-field-span-2,
+  .bui-form-grid .bui-form-field-span-3,
+  .bui-form-grid .bui-form-field-span-4 {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 800px) {
+  .bui-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bui-form-grid .bui-form-field-wide,
+  .bui-form-grid .bui-form-field-span-1,
+  .bui-form-grid .bui-form-field-span-2,
+  .bui-form-grid .bui-form-field-span-3,
+  .bui-form-grid .bui-form-field-span-4 {
+    grid-column: auto;
+  }
+}

@@ -70,6 +70,7 @@ Common `DataGrid` props: `rowKey`, `data`, `columns`, `pagination`, `selectable`
 | `styles/data-grid.css` | Styles for `DataGrid`, plus classic BUI grid palette defaults |
 | `styles/query-form.css` | List-page query panel `.query-panel` |
 | `styles/workbench.css` | List-page workbench frame, pairs with the query panel |
+| `styles/form-grid.css` | Responsive 1–4 column admin form grid `.bui-form-grid` |
 | `styles/drawer-form.css` | Compact form inside drawers `.drawer-form` |
 | `styles/signature-pad.css` | Styles for `SignaturePad` |
 | `styles/underline-tabs.css` | Styles for `UnderlineTabs` |
@@ -110,7 +111,7 @@ on the right. Switching to the default signature or clearing the canvas resets t
 ```ts
 import {
   // Theme: light / dark, written to <html theme-mode>
-  applyDocumentTheme, getStoredTheme, setStoredThemeAndNotify, onThemeChange,
+  applyThemeMode, getStoredTheme, setStoredThemeAndNotify, onThemeChange,
   // Palette: expose portal colors as --bui-* custom properties
   applyPaletteVars, getStoredPalette, applyStoredPaletteIfPresent, normalizePalette,
   // Locale: zh-CN / en-US

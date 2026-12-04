@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
-  applyDocumentTheme,
+  applyThemeMode,
   getStoredTheme,
   normalizeTheme,
   onThemeChange,
@@ -24,13 +24,13 @@ describe('theme', () => {
     expect(normalizeTheme(null)).toBeNull()
   })
 
-  it('localStorage 读写与 applyDocumentTheme', () => {
+  it('localStorage 读写与 applyThemeMode', () => {
     expect(setStoredTheme('dark')).toBe('dark')
     expect(getStoredTheme()).toBe('dark')
     expect(setStoredTheme('invalid')).toBeNull()
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe('dark')
 
-    applyDocumentTheme('dark')
+    applyThemeMode('dark')
     expect(document.documentElement.getAttribute('theme-mode')).toBe('dark')
   })
 

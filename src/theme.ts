@@ -42,7 +42,7 @@ export function setStoredTheme(theme: UiTheme | string): UiTheme | null {
 }
 
 /** Apply TDesign theme-mode on `<html>`. */
-export function applyDocumentTheme(theme: UiTheme): void {
+export function applyThemeMode(theme: UiTheme): void {
   if (typeof document === 'undefined') return
   document.documentElement.setAttribute('theme-mode', theme)
 }
