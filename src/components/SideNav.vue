@@ -11,7 +11,7 @@
         <a
           v-if="hasChildren(item)"
           class="bui-side-nav__link bui-side-nav__link--group"
-          :href="item.path || 'javascript:void(0)'"
+          :href="itemHref(item.path) || 'javascript:void(0)'"
           :aria-expanded="isOpen(item)"
           @click.prevent="toggle(item)"
         >
@@ -25,7 +25,7 @@
           v-else
           class="bui-side-nav__link"
           :class="{ 'is-active': isActive(item) }"
-          :href="item.path"
+          :href="itemHref(item.path)"
           @click.prevent="emit('navigate', item.path)"
         >
           <span v-if="item.icon" class="bui-side-nav__icon">
@@ -38,7 +38,7 @@
             <a
               class="bui-side-nav__link"
               :class="{ 'is-active': isActive(child) }"
-              :href="child.path"
+              :href="itemHref(child.path)"
               @click.prevent="emit('navigate', child.path)"
             >
               <span v-if="child.icon" class="bui-side-nav__icon">
@@ -54,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { getCurrentInstance, ref, watch } from 'vue'
 import type { SideNavItem } from './side-nav'
 
 const props = withDefaults(
@@ -76,6 +76,23 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{ navigate: [path: string] }>()
+
+interface RouterLike {
+  resolve(path: string): { href: string }
+}
+
+/**
+ * href 必须经过 router.resolve，才能带上 createWebHistory 的应用 base。
+ * 点击仍 emit 原始 path，交给宿主 router.push。
+ * 未安装 router 时保持原 path，兼容单独使用 SideNav 的场景。
+ */
+const router = getCurrentInstance()?.appContext.config.globalProperties.$router as
+  | RouterLike
+  | undefined
+
+function itemHref(path: string): string {
+  return path && router ? router.resolve(path).href : path
+}
 
 function hasChildren(item: SideNavItem): boolean {
   return Array.isArray(item.children) && item.children.length > 0

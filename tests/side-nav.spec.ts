@@ -46,6 +46,25 @@ describe('SideNav', () => {
     expect(wrapper.emitted('navigate')?.[0]).toEqual(['/menus'])
   })
 
+  it('有 router 时 href 带上应用 base，点击仍发原始路径', async () => {
+    const wrapper = mount(SideNav, {
+      props: { items, activePath: '/home' },
+      global: {
+        config: {
+          globalProperties: {
+            $router: {
+              resolve: (path: string) => ({ href: `/edu/learning${path}` }),
+            },
+          },
+        },
+      },
+    })
+    const link = wrapper.findAll('.bui-side-nav__link').find((item) => item.text() === '概览')!
+    expect(link.attributes('href')).toBe('/edu/learning/home')
+    await link.trigger('click')
+    expect(wrapper.emitted('navigate')?.[0]).toEqual(['/home'])
+  })
+
   it('accordion=false 时各分组独立展开', async () => {
     const wrapper = mount(SideNav, { props: { items, activePath: '/home', accordion: false } })
     await groupByTitle(wrapper, '平台配置').find('.bui-side-nav__link--group').trigger('click')
