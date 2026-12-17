@@ -449,12 +449,6 @@ function sortableThAttrs(column: DataGridColumn): DataGridColumn['attrs'] {
     delete attrsWithoutTitle.title
     return {
       ...attrsWithoutTitle,
-      onClickCapture: (event: MouseEvent) => {
-        if (!eventTargetInSortIcon(event.target)) return
-        event.preventDefault()
-        event.stopPropagation()
-        toggleSort(column)
-      },
       onClick: (event: MouseEvent) => {
         if (eventTargetInSortIcon(event.target)) return
         if (typeof originClick === 'function') originClick(event)
@@ -477,7 +471,7 @@ function columnTitleOf(column: DataGridColumn) {
 }
 
 function eventTargetInSortIcon(target: EventTarget | null) {
-  return target instanceof HTMLElement && Boolean(target.closest('.t-table__cell--sort-trigger'))
+  return target instanceof Element && Boolean(target.closest('.t-table__cell--sort-trigger'))
 }
 
 function toggleSort(column: DataGridColumn) {

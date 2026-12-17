@@ -3,7 +3,7 @@
 Shared Vue 3 UI components and style entries for Beangle front-ends, built on top of
 [TDesign Vue Next](https://tdesign.tencent.com/vue-next).
 
-- **Components**: `DataGrid`, `SideNav`, `SignaturePad`, `UnderlineTabs`
+- **Components**: `DataGrid`, `EmailInput`, `MobileInput`, `Select`, `SideNav`, `SignaturePad`, `UnderlineTabs`
 - **Styles**: the package ships only *style entries* — components carry no SFC styles, so apps import them explicitly
 - **Theme / palette / locale**: three small utility modules that persist to `localStorage` and broadcast changes via `CustomEvent`
 
@@ -54,12 +54,56 @@ const data = [{ id: 1, name: 'web33', ip: '10.0.0.1' }]
 | Component | Description |
 | --- | --- |
 | `DataGrid` | Data table for list pages: columns, pagination, selection, row actions, configurable columns, toolbars, tree data; extra attributes are passed through to TDesign `t-table` |
+| `EmailInput` | Email text field: trims the surrounding whitespace on blur; `emailFormRule()` supplies the matching TDesign form rule |
+| `MobileInput` | Mobile phone field (`type="tel"`): strips spaces, dashes, parentheses and the `+86` prefix on blur; `mobileFormRule()` supplies the matching TDesign form rule |
+| `Select` | TDesign select wrapper: enables input filtering automatically once options reach 5 (grouped options are counted by their children); all TDesign props and events pass through |
 | `SideNav` | Side menu: collapsible groups, active leaf highlight, accordion mode, collapsed (icon-only) mode |
 | `SignaturePad` | Signature panel with handwriting, a default signature loaded from the host, local image upload, `v-model` and an optional "save as default" checkbox |
 | `UnderlineTabs` | Underlined tabs with `v-model`, supports disabled items |
 
 Common `DataGrid` props: `rowKey`, `data`, `columns`, `pagination`, `selectable`, `actions`, `tree`,
 `loadingMode`, `toolbarPlacement`, `bottomToolbarThreshold`, `columnConfigurable`, `sort`.
+
+## Email and Mobile Inputs
+
+Both controls are text-only wrappers around TDesign `t-input`, so they carry no styles.
+They take their copy from the host so the package stays i18n-free: the placeholder is a
+prop, and the validation messages belong to the rules you build.
+
+```vue
+<script setup lang="ts">
+import { EmailInput, MobileInput, emailFormRule, mobileFormRule } from '@beangle/bui-vue'
+
+const rules = {
+  email: [emailFormRule('Enter a valid email address')],
+  mobile: [mobileFormRule('Enter an 11-digit mobile number')],
+}
+</script>
+
+<template>
+  <EmailInput v-model="form.email" placeholder="name@example.com" />
+  <MobileInput v-model="form.mobile" placeholder="Mobile number" maxlength="20" />
+</template>
+```
+
+`normalizeEmail()` / `normalizeMobile()` are exported too, for hosts that need the same
+normalisation before comparing or sending values.
+
+## Select
+
+`Select` behaves like TDesign `t-select` but turns on `filterable` when the option count reaches
+`filterMinOptions` (default `5`). Asynchronous option loading is handled reactively, and explicit
+`filterable` still overrides the automatic rule.
+
+```vue
+<script setup lang="ts">
+import { Select } from '@beangle/bui-vue'
+</script>
+
+<template>
+  <Select v-model="departmentId" :options="departments" placeholder="请输入院系名称" clearable />
+</template>
+```
 
 ## Style Entries
 

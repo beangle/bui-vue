@@ -116,6 +116,26 @@
   color: var(--bui-side-nav-active-color);
 }
 
+/* 菜单不是正文链接，已访问状态不应沿用全局 a:visited 的链接色。 */
+.bui-side-nav .bui-side-nav__link:visited {
+  color: var(--bui-side-nav-text);
+}
+
+.bui-side-nav .bui-side-nav__link:hover:visited,
+.bui-side-nav__list > .bui-side-nav__item > .bui-side-nav__link.is-active:visited,
+.bui-side-nav__item.has-active > .bui-side-nav__link:visited {
+  color: var(--bui-side-nav-active-color);
+}
+
+.bui-side-nav__tree .bui-side-nav__link:visited {
+  color: var(--bui-side-nav-tree-text);
+}
+
+.bui-side-nav__tree .bui-side-nav__link:hover:visited,
+.bui-side-nav__tree .bui-side-nav__link.is-active:visited {
+  color: var(--bui-side-nav-active-color);
+}
+
 :is(html[theme-mode="dark"]) .bui-side-nav {
   --bui-side-nav-text: var(--td-text-color-primary, #e5e5e5);
   --bui-side-nav-muted: var(--td-text-color-placeholder, #8b8b8b);

@@ -7,6 +7,9 @@ coverage/
 *.tsbuildinfo
 *.tgz
 
+# Local registry config
+.npmrc
+
 # Logs
 *.log
 npm-debug.log*

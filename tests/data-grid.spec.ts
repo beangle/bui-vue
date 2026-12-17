@@ -63,6 +63,52 @@ describe('DataGrid', () => {
     expect(widths).toContain('13%')
     expect(widths.some((width) => width.includes('calc('))).toBe(false)
   })
+
+  it('点击排序标题与箭头都能切换排序', async () => {
+    const changes: string[] = []
+    const wrapper = mount(DataGrid, {
+      props: {
+        rowKey: 'id',
+        sort: '',
+        data: [{ id: 1, name: '张三' }],
+        columns: [{ colKey: 'name', title: '姓名', sortable: true, sortKey: 'std.name' }],
+        'onSortChange': async (value: string) => {
+          changes.push(value)
+          await wrapper.setProps({ sort: value })
+        },
+      },
+      global: { plugins: [TDesign] },
+    })
+
+    const ascIcon = wrapper.find('.t-table-sort-asc svg')
+    const descIcon = wrapper.find('.t-table-sort-desc svg')
+    expect(ascIcon.exists()).toBe(true)
+    expect(descIcon.exists()).toBe(true)
+
+    await descIcon.trigger('click')
+    await nextTick()
+    expect(changes).toEqual(['-std.name'])
+    expect(wrapper.props('sort')).toBe('-std.name')
+
+    await descIcon.trigger('click')
+    await nextTick()
+    expect(changes).toEqual(['-std.name', ''])
+    expect(wrapper.props('sort')).toBe('')
+
+    await ascIcon.trigger('click')
+    await nextTick()
+    expect(changes).toEqual(['-std.name', '', 'std.name'])
+    expect(wrapper.props('sort')).toBe('std.name')
+
+    const title = wrapper.find('.data-grid-sort-title-text')
+    await title.trigger('click')
+    await nextTick()
+    expect(changes).toEqual(['-std.name', '', 'std.name', '-std.name'])
+
+    await title.trigger('click')
+    await nextTick()
+    expect(changes).toEqual(['-std.name', '', 'std.name', '-std.name', ''])
+  })
 })
 
 describe('data-grid 主题色板', () => {
